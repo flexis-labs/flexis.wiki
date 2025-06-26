@@ -18,7 +18,7 @@ flowchart TD
     E --> E1[Хелперы]
     E --> E2[API-интерфейсы]
     
-    classDef core fill:#f9f,stroke:#333;
+    classDef core fill:#444,stroke:#333;
     class A core;
     
     subgraph A[Ядро Flexis]
