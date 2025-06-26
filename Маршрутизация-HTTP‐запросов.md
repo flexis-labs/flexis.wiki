@@ -1,5 +1,26 @@
 # Flexis Router Framework
 
+```mermaid
+flowchart TD
+  A[HTTP Request] --> B{Method + URI}
+  B --> C[Static Routes Cache]
+  C -->|Cache Hit| D[Execute Handler]
+  C -->|Cache Miss| E{Match Dynamic Routes?}
+  E -->|Yes| F[Resolve Parameters]
+  F --> G[Middleware Pipeline]
+  G --> D
+  E -->|No| H[Check Fallback Routes]
+  H -->|Route Found| G
+  H -->|Not Found| I[404 Error]
+  D --> J[Send Response]
+  I --> K[Execute Error Handler]
+  K --> J
+
+
+  style A stroke:#2ecc71,stroke-width:2px
+  style I stroke:#e74c3c,stroke-width:2px
+```
+
 ---
 
 ## **Обзор**
